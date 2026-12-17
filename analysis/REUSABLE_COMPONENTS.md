@@ -1,0 +1,13 @@
+# Reusable components
+
+| Candidate | Why this implementation | Dependencies and cost | Nexus integration |
+|---|---|---|---|
+| Open.Jarvis local intent router and action schema | Existing rule normalization and domain routing avoid model startup for common commands | Python and a small local validation path. MIT attribution | Port pure rules and compatible tests. Validate tool-specific inputs with Pydantic. Adapt only applicable English rules and keep phrases configurable |
+| Open.Jarvis runtime actions and memory controls | Existing Windows launch/system-monitor and user memory-control behavior provide concrete interfaces | Python, psutil, existing platform helpers. MIT attribution. Thread blocking sample calls | Reuse bounded diagnostics and privacy/export behavior. Verify launch via process/window identity. Back memory controls with SQLite transactions |
+| Freefall Windows UIA, capture and input | Native control patterns and platform fixtures cover interaction patterns that pixel tools cannot reliably verify | Rust Windows APIs, COM ownership, DPI and monitor handling. MIT attribution. Measure IPC and JPEG overhead | Extract window inventory, scoped UIA and capture. Keep input fallback behind the typed bridge. Test sensitive-field handling and target refresh |
+| Freefall settle/verification and takeover | Existing observation and interruption mechanics handle stale frames and unexpected user input | Python/Rust code and bounded observation waits. MIT attribution. Repeated frames cost CPU and model calls | Adapt interruption behavior and settle heuristics. Verify specific effects with UIA, DOM or system state before requesting vision |
+| VCMtalker | Useful capability inventory for browser, directory search and two-store RAG | Playwright and Chroma can be adopted from their own upstream packages | Independently implement browser context ownership and indexed file lookup |
+| NOVA | Clear patterns for lazy ASR, local streaming model management, separate memory and document collections, and workflow phase checks | Adopt applicable upstream libraries directly. CPU INT8 is a practical benchmark baseline | Implement from published library APIs and Nexus contracts, using memory and workflow behavior as design reference |
+
+Build task lifecycle, approval binding, tool policy enforcement, local-only runtime rules, SQLite document identity and Electron UI independently. Preserve original notices and record each imported path, upstream commit and modification before merging. See [license audit](LICENSE_AUDIT.md) and [third-party notices](../THIRD_PARTY_NOTICES.md).
+

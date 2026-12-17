@@ -1,0 +1,22 @@
+-r requirements.txt
+av==19.1.0
+ctranslate2==4.9.3
+faster-whisper==1.2.1
+filelock==4.6.1
+flatbuffers==26.12.11
+fsspec==2026.9.0
+hf-xet==1.8.2
+httpcore2==2.18.1
+httpx2==2.18.1
+huggingface-hub==2.7.0
+numpy==2.5.5
+onnxruntime==1.32.0
+packaging==26.4
+pathvalidate==3.3.1
+piper-tts==1.4.2
+protobuf==7.37.0
+pyyaml==6.0.5
+tokenizers==0.23.3
+tqdm==4.70.2
+truststore==0.10.5
+

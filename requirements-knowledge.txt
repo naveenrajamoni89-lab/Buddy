@@ -1,0 +1,4 @@
+-r requirements.txt
+pypdf==7.4.0
+python-docx==1.2.0
+lxml==6.2.1

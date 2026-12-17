@@ -1,0 +1,13 @@
+.venv/
+.venv-*/
+__pycache__/
+.pytest_cache/
+desktop/node_modules/
+desktop/frontend/dist/
+release/
+data/*
+!data/README.md
+models/whisper-tiny.en/
+models/whisper-base.en/
+models/piper-lessac/
+

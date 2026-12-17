@@ -1,0 +1,26 @@
+# Integration interfaces
+
+| Component | Contract |
+|---|---|
+| Desktop UI | React calls the sandboxed preload methods health, command and cancel. Electron main owns the backend child and session token. |
+| Backend API | Loopback GET /health and POST /commands with bearer authentication. Commands accept a bounded JSON object with a single command string. Responses contain a status, message and optional typed-tool result, with milliseconds where an action executes. |
+| Central orchestrator | The router maps known utterances to a validated action and optional app enum. The registry dispatches the fixed tools and logs status and duration. |
+| Windows integration | ComputerController starts a worker via private stdio. A single UTF-8 JSON line requests list_windows or capture_screen. The PowerShell/.NET UI Automation worker reads typed requests through the same private transport and binds observations to a window handle, PID and process start stamp. |
+| Computer-use engine | ComputerController exposes list_windows, get_active_window, inspect_window, read_tree, find_control, interact and capture_screen. Read-tree returns scoped control-view nodes and truncation. Typed operations cover text entry, invoke, dropdown selection, vertical scrolling and the staged Chrome navigation workflow. |
+| Voice | Electron captures Opus/WebM during push-to-talk. Its privileged main process submits bytes to authenticated POST /voice/commands. Python decodes bounded audio with PyAV, transcribes with local Faster-Whisper, executes through the same registry and synthesizes result speech with Piper. Electron plays the returned WAV. GET /voice/status reports missing local prerequisites. |
+| Browser | Explicit browser commands use a serialized Playwright session on a dedicated Chrome or Chromium profile. The service verifies navigation responses, scoped DOM observations, page search field readback, tab state, and screenshot output. |
+| LLM manager | The local reasoning adapter discovers installed models and loaded resources through Ollama on IPv4 loopback. It reads bounded NDJSON chat responses and reports first-token and model-load timing. The existing command and voice endpoints share this path for explicit reasoning requests. |
+| Memory | A future local store will receive explicit persistence requests and verified task outcomes. |
+
+IPC processes are timeout-bound. Cancelling a renderer command aborts its pending local HTTP request. The backend reacts to disconnect and terminates ongoing worker IPC. Already completed OS effects can persist. An uncertain UIA acknowledgement is returned as unverified, and Nexus avoids replaying the mutation. A transient lookup can be refreshed when the worker explicitly reported that it issued no action. The registry exposes two fixed interaction workflows. General control selectors and mutations remain internal.
+
+Tree traversal covers the target process's Windows UI Automation Control View, with depth, node, and time budgets. Flat records include parent links, roles, identity metadata and relevant supported patterns. Password controls are redacted. Native patterns are preferred. Keyboard fallback verifies the target window and focus before entering literal text or submitting the Chrome address. Chrome search verifies the expected address and a results-page title. The test-only search endpoint override accepts plain loopback HTTP URLs.
+
+The runtime uses Python/Win32 plus Windows PowerShell UIA for this slice. This avoids a mandatory Rust or C# compiler for the validated interfaces and keeps the helper boundary replaceable if a wider Freefall UIA port is selected.
+
+The voice buffer lives in memory. The renderer limits recording to 12 seconds, and the API caps uploads at 2 MiB and decoded audio at 15 seconds. The backend keeps one voice command active, uses a single lazy ASR model and a single lazy voice, and logs status and timing without retaining audio or transcript text. Optional model provisioning is separate from the app. Silence produces no tool action. Text commands keep their original API.
+
+Deterministic routing runs before the local reasoning route. The reasoning route accepts explicit prompts or a read-only system snapshot, submits no tools to Ollama and never dispatches model output as a command. It permits one generation at a time and requests a short model residency window. Cancellation closes the pending local stream. Answer text is returned through the existing result contract when generation completes. Nexus does not persist prompts or model output.
+
+Browser actions go through the same authenticated text and voice command boundary. A dedicated persistent profile keeps manually established sessions separate from the user's normal Chrome profile. URL operations require HTTP(S), and browser results strip URL query strings and fragments. Page reading returns a bounded visible text excerpt. Summaries pass that excerpt to local Ollama as data, with no browser actions available to the model. Navigation does not replay after ambiguity or timeout. Cancelling an active browser operation closes its context, and verified effects of requests already sent can persist. Browser end closes the context and driver.
+
